@@ -1,0 +1,147 @@
+SELECT * FROM materiais_construcao;
+
+SELECT produto, preco FROM materiais_construcao 
+
+SELECT * FROM materiais_construcao
+WHERE categoria = 'cimento';
+
+SELECT * FROM materiais_construcao 
+WHERE preco > '200'
+ORDER BY preco asc;
+
+SELECT * FROM materiais_construcao
+WHERE fornecedor = 'local'
+
+--------------------------------------------------------------------------------------------------------
+SELECT
+
+WHERE
+
+FROM 
+
+JOIN
+
+LIKE % %
+
+BETWEEN
+
+ORDERBY
+
+LIMIT
+
+AND
+
+OR
+
+--------------------------------------------------------------------------------------------------------
+
+SELECT 
+tb_usuarios.id_usuario, tb_usuarios.nome,
+tb_livros.titulo, tb_livros.id_livro, 
+tb_itens_alugados.id_aluguel,
+tb_alugados.data_aluguel, tb_alugados.data_devolucao, tb_alugados.valor
+FROM tb_livros
+JOIN tb_itens_alugados 
+	ON tb_itens_alugados.id_livro = tb_livros.id_livro
+JOIN tb_alugados 
+	ON tb_alugados.id_aluguel = tb_itens_alugados.id_aluguel 
+JOIN tb_usuarios 
+	ON tb_usuarios.id_usuario = tb_alugados.id_usuario
+WHERE tb_alugados.data_devolucao BETWEEN '2024-11-01' AND '2024-11-30'
+
+
+--------------------------------------------------------------------------------------------------------
+
+-- CHAVE PRIMÁRIA
+ALTER TABLE tb_usuarios
+MODIFY COLUMN id_usuario INT NOT NULL AUTO_INCREMENT,
+ADD PRIMARY KEY (id_usuario);
+
+ALTER TABLE tb_livros
+MODIFY COLUMN id_livro INT NOT NULL AUTO_INCREMENT,
+ADD PRIMARY KEY (id_livro);
+
+ALTER TABLE tb_emprestimos
+MODIFY COLUMN id_emprestimo INT NOT NULL AUTO_INCREMENT,
+ADD PRIMARY KEY (id_emprestimo);
+
+ALTER TABLE tb_itens_emprestados
+MODIFY COLUMN id_item INT NOT NULL AUTO_INCREMENT,
+ADD PRIMARY KEY (id_item);
+
+--------------------------------------------------------------------------------------------------------
+
+
+-- CHAVE ESTRANGEIRA
+ALTER TABLE tb_emprestimos
+ADD CONSTRAINT fk_usuario
+FOREIGN KEY (id_usuario) REFERENCES tb_usuarios(id_usuario);
+
+ALTER TABLE tb_itens_emprestados
+ADD CONSTRAINT fk_livro
+FOREIGN KEY (id_livro) REFERENCES tb_livros(id_livro);
+
+ALTER TABLE tb_itens_emprestados
+ADD CONSTRAINT fk_emprestimo
+FOREIGN KEY (id_emprestimo) REFERENCES tb_emprestimos(id_emprestimo);
+
+
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+/* ALTER TABLE tb_alugados
+ADD CONSTRAINT fk_usuario
+FOREIGN KEY (id_usuario) REFERENCES tb_usuarios(id_usuario);
+
+ALTER TABLE tb_itens_alugados
+ADD CONSTRAINT fk_livro
+FOREIGN KEY (id_livro) REFERENCES tb_livros(id_livro);
+
+ALTER TABLE tb_itens_alugados
+ADD CONSTRAINT fk_alugados
+FOREIGN KEY (id_aluguel) REFERENCES tb_alugados(id_aluguel);
+*/
+
+SELECT 
+tb_usuarios.id_usuario, tb_usuarios.nome,
+tb_livros.titulo, tb_livros.id_livro, 
+tb_itens_alugados.id_aluguel,
+tb_alugados.data_aluguel, tb_alugados.data_devolucao, tb_alugados.valor
+FROM tb_livros
+JOIN tb_itens_alugados 
+	ON tb_itens_alugados.id_livro = tb_livros.id_livro
+JOIN tb_alugados 
+	ON tb_alugados.id_aluguel = tb_itens_alugados.id_aluguel 
+JOIN tb_usuarios 
+	ON tb_usuarios.id_usuario = tb_alugados.id_usuario
+-- WHERE tb_alugados.data_devolucao BETWEEN '2024-11-01' AND '2024-11-30'
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

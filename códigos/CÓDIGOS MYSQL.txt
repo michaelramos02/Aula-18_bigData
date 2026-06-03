@@ -1,0 +1,151 @@
+-- para saber se o mysql está instalado e qual versão, digite o seguinte comando no prompt de comando do windows:
+mysql --version
+
+-- Para conectar no mysql, digite o seguinte comando no prompt de comando do windows:
+-- -u informa que root é o nome do usuário e -p para pedir a senha
+-- a senha será pedida, somente depois de teclar enter
+mysql -u root -p  
+
+-- O camando anterior seguido da senha, fará você logar e ter acesso ao banco de dados MySQL
+-- isso só será possível, se o usuário root tiver senha
+
+
+-- Logado
+-- Após logar no MySQL, o terminal ficará diferente. Já não é mais o prompt de comando do windows, mas sim o prompt do MySQL
+
+
+-- Para criar um banco de dados, digite o seguinte comando no MySQL:
+-- todos os comandos terminam com ;
+CREATE DATABASE bd_aula11;
+
+-- Para selecionar o banco de dados atual que você quer usar, digite:
+USE bd_aula11;
+
+
+-- Criar uma Tabela para o nosso exemplo
+CREATE TABLE tb_produtos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    produto VARCHAR(255),
+    preco DECIMAL(10, 2),
+    vendidos INT
+    );
+
+
+-- P/ Inserir dados na Tabela (não chegamos a utilizar)
+INSERT INTO tb_produtos (produto, preco, vendidos) VALUES
+('Mouse Logitech MX Master 3', 699.00, 82)
+
+
+-- ======================================================
+-- Inserir dados na Tabela usando o Python
+-- INSERT para 1 produto
+inserir_sql_um = """
+INSERT INTO tb_produtos (produto, preco, vendidos) VALUES
+('Fone de Ouvido JBL Tune 510BT', 299.00, 120)
+"""
+
+-- Para inserir
+inserir_sql = """
+INSERT INTO tb_produtos (produto, preco, vendidos) VALUES
+('Smartphone Samsung Galaxy A15', 1299.00, 85),
+('Notebook Dell Inspiron 15', 3499.00, 28),
+('Smart TV LG 50 4K', 2799.00, 41)
+"""
+-- ======================================================
+
+
+
+-- ===========================================================================================================================
+-- ESTE TRECHO É EXPLICATIVO E NÃO PRECISOU RODAR:
+-- Esses comandos são utilizados quando o MySQL bloqueia a importação de arquivos usando comandos 
+-- como LOAD DATA INFILE ou LOAD DATA LOCAL INFILE.
+-- Utilizando o XAMPP, o MySQL estava configurado de forma permissiva, o parâmetro secure_file_priv 
+-- apareceu vazio. 
+-- Quando isso acontece, significa que o MySQL NÃO está limitando para um diretório específico as leitura de arquivos.
+-- Isso pode ser um problema de segurança, pois permite que arquivos sejam lidos de qualquer local do sistema Operacional.
+-- Em alguns casos, o parâmetro secure_file_priv estará limitando a leitura de arquivos a um diretório específico e precisaremos saber.
+
+-- Roteiro para estes casos:
+-- entrar no MySQL
+mysql -u root -p
+
+-- verificar se a importação local está habilitada
+SHOW VARIABLES LIKE 'local_infile';
+
+-- habilitar a importação local (caso esteja OFF)
+SET GLOBAL local_infile=1;
+
+-- verificar diretório, que foi permitido para importar os arquivos
+-- É esperado que em ambiente windows você veja algo assim: 'C:\\ProgramData\\MySQL\\MySQL Server 9.7\\Uploads\
+SHOW VARIABLES LIKE 'secure_file_priv';
+
+-- sair do MySQL atual
+exit
+
+-- entrar novamente permitindo LOCAL INFILE
+mysql --local-infile -u root -p
+
+--  Seguir o fluxo normal de trabalho para o LOAD DATA INFILE que é o próximo passo a passo...
+-- ===========================================================================================================================
+
+
+
+-- Inserindo o conteúdo do arquivo.csv na tabela. Os diretórios nos caminhos precisam ser separados com duas '\\'
+-- O arquivo CSV precisa ser colocado para a pasta C:\ProgramData\MySQL\MySQL Server 9.7\Uploads\
+LOAD DATA INFILE 'C:\\ProgramData\\MySQL\\MySQL Server 9.7\\Uploads\\base1.csv'  -- caminho do arquivo CSV base1.csv 
+INTO TABLE tb_produtos   -- nome da tabela que será inserido os dados
+FIELDS TERMINATED BY ';'  -- define o caractere, que separa as colunas no CSV
+LINES TERMINATED BY '\n'   -- define a quebra de linha utilizada no arquivo
+IGNORE 1 ROWS               -- ignora a primeira linha do arquivo
+(produto, preco, vendidos);  -- colunas da tabela que receberão os dados do CSV
+
+
+-- Mostrando todo conteúdo da tabela
+SELECT * FROM tb_produtos;
+
+
+
+----------------------------------------------------------------------------
+
+
+sql python 
+
+from sqlalchemy import create_engine
+
+import pandas as pd 
+	
+host = 'localHost'
+user = 'root'
+password = ''
+database = 'db_aula11'
+
+engine = create_engine(f'mysql+pymysql://{user}:{password}@{host}/{database}')
+
+df = pd.read_sql('tb_produtos', engine)
+
+print(df.head())
+
+from dotenv import load_dotenv 
+
+import os
+
+load_dotenv()
+
+host = os.getenv('DB_HOST')
+user = os.getenv('DB_USER')
+password = os.getenv('DB_PASSWORD')
+database = os.getenv('DB_DATABASE')
+
+DB_HOST = 'localHost'
+DB_USER = 'root'
+DB_PASSWORD = ''
+DB_DATABASE = 'db_aula07'
+
+.gitignore
+
+venv/
+**/venv/
+*.env
+*.csv
+*.xls
+*.xlsx

@@ -1,0 +1,13 @@
+- git init / inicia repositório
+- git config user.name michaelramos02 / adiciona o meu usuário
+- git config user.email michaelramos1502@gmail.com / adiciona o meu e-mail
+- git remote add origin https://github.com/  / adicionar o repositório remoto no código local
+* git tem vários caminhos/ ramos e um que é o principal chamado main *
+- git branch -M main /  para mudar de master para main
+- git status / verificar alterações, se tem arquivo sem commit
+( commit é o versionamento do código. Um checkpoint ) 
+- git add .   ( preparar as alterações para commitar, é uma triagem, um pré save para dizer oq vai ser commitado)
+* o git só guarda a alteração do código e não uma nova cópia inteira do código *
+- git commit -m  ‘ mensagem ‘ / serve para criar uma nova versão
+* -m = mensagem *
+- git push origin main / serve para upar as alterações no github
